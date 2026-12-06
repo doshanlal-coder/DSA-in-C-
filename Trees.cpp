@@ -827,3 +827,377 @@
 // }
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//Finding whether the tree is balanced or not
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct TreeNode{
+//     int data;
+//     struct TreeNode *left; 
+//     struct TreeNode *right; 
+//     TreeNode(int data){
+//         this ->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     int fun(TreeNode *root){
+//         if (root == nullptr) return 0;
+
+//         int lh = fun(root->left);
+//         if (lh == -1) return -1;
+
+//         int rh = fun(root->right);
+//         if(rh == -1) return -1;
+
+//         if(abs(lh - rh) > 1) return -1;
+
+
+//         return max(rh, lh) + 1; 
+//     }
+
+// };
+// int main(){
+//     Solution s;
+//     struct TreeNode *root = new TreeNode(9);
+//     root->left = new TreeNode(10);
+//     root->left->left = new TreeNode(12);
+//     root->left->left->left = new TreeNode(16);
+//     root->left->right = new TreeNode(113);
+
+//     root->right = new TreeNode(11);
+//     cout<<s.fun(root);
+
+//     return 0;
+
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct TreeNode{
+//     int data;
+//     TreeNode *left;
+//     TreeNode *right;
+//     TreeNode(int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     int fun(TreeNode *root){
+//         if(root == nullptr) return 0;
+
+//         int lh = fun(root->left);
+//         if(lh == -1) return -1;
+
+//         int rh = fun(root->right);
+//         if(rh == -1) return -1;
+
+//         if(abs(lh-rh) > 1) return -1;
+
+//         return max(lh, rh) + 1;
+//     } 
+
+// };
+// int main(){
+//     struct TreeNode *root = new TreeNode(1);
+//     root ->left = new TreeNode(2);
+//     root ->right = new TreeNode(22);
+
+//     root->left->left = new TreeNode(3);
+//     root->left->right = new TreeNode(3);
+//     // root->left->right->right = new TreeNode(4);
+
+//     Solution s;
+//     cout<<s.fun(root);
+//     return 0;
+// }
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+////DIAMETER OF THE TREE
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// struct TreeNode{
+//     int data;
+//     TreeNode *left;
+//     TreeNode *right;
+
+//     TreeNode(int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     int fun(TreeNode *root, int *maxDia){
+//         if(root == nullptr) return 0;
+
+//         int lh = fun(root->left, maxDia);
+//         int rh = fun(root->right, maxDia);
+//         *maxDia = max(*maxDia, lh+rh);
+//         return max(lh, rh) + 1;
+
+
+//     }
+// };
+// int main(){
+//     struct TreeNode *root = new TreeNode(1);
+//     root ->left = new TreeNode(2);
+//     root ->right = new TreeNode(22);
+
+//     root->left->left = new TreeNode(3);
+//     root->left->right = new TreeNode(3);
+//     root->left->right->right = new TreeNode(4);
+
+//     Solution s;
+//     int maxDia = 0;
+//     s.fun(root, &maxDia);
+//     cout<<maxDia;
+//     return 0;
+// }
+
+
+// //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//MAXIMUM PATH SUM
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left;
+//     Node *right;
+
+//     Node(int data){
+//         this->data = data;
+//         left = right = nullptr;
+
+//     }
+// };
+// class Solution{
+//     public:
+//     int maxPathSum(Node *root, int *sum){
+//         if(root == nullptr) return 0;
+
+//         int lh = maxPathSum(root->left, sum);
+//         int rh = maxPathSum(root->right, sum);
+
+//         *sum = max(*sum, lh+rh+ root->data);
+
+//         return max(lh,rh) + root->data;
+//     }
+// };
+// int main(){
+//     Solution s;
+//     Node *root = new Node(1);
+
+//     root->left = new Node(2);
+//     root->right = new Node(2);
+    
+//     root->left->left = new Node(10);
+//     root->left->right = new Node(120);
+//     int sum = 0;
+//     s.maxPathSum(root, &sum);
+//     cout<<sum;
+// }
+
+//Practice MAX PATH SUM
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left;
+//     Node *right;
+
+//     Node(int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     int maxPathSum(Node *root, int *sum){
+//         if(root == nullptr) return 0;
+
+//         int leftSum = maxPathSum(root->left, sum);
+//         int rightSum = maxPathSum(root->right, sum);
+
+//         *sum = max(*sum, leftSum + rightSum + root->data);
+
+//         return max(leftSum, rightSum) + root->data;
+//     }
+// };
+// int main(){
+//     Node *root = new Node(15);
+//     root->left = new Node(10);
+//     root->right = new Node(20);
+//     root->right->left = new Node(-30);
+//     root->right->right = new Node(-15);
+
+//     int sum = 0 ;
+//     Solution s;
+//     s.maxPathSum(root, &sum);
+//     cout<<sum;
+//     return 0;
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+//// ZIG - ZAG Traversal 
+
+
+//Level Order Traversal
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left;
+//     Node *right;
+//     Node (int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     vector<vector <int>> zigu(Node *root){
+//         vector<vector<int>> ans;
+//         if(root == nullptr) return ans;
+
+//         queue <Node *> q;
+//         q.push(root);
+
+//         while(!q.empty()){
+//             vector<int> sub;
+
+//             int sizeQ = q.size();
+
+//             while(sizeQ--){
+//                 Node *temp = q.front();
+//                 q.pop();
+
+//                 sub.push_back(temp->data);
+//                 if(temp->left){
+//                     q.push(temp->left);
+//                 }
+//                 if(temp->right){
+//                     q.push(temp->right);
+//                 }
+//             }
+//             ans.push_back(sub);
+
+//         }
+
+
+//         return ans;
+//     }
+
+// };
+// int main(){
+//     Node *root = new Node(15);
+//     root->left = new Node(10);
+//     root->right = new Node(20);
+//     root->right->left = new Node(-30);
+//     root->right->right = new Node(-15);
+
+//     Solution s;
+//     vector <vector <int>> ans = s.zigu(root);
+//     cout<<"[ ";
+//     for(const auto &l : ans){
+//         cout<<"{ ";
+//         for(int val : l){
+//             cout<<val<<" ";
+//         }
+//         cout<<"}";
+//     }
+//     cout<<" ]";
+// }
+
+///MOdifying Level Order Traversal
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left;
+//     Node *right;
+//     Node (int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     vector <vector <int>> zigu(Node *root){
+//         vector <vector <int>> ans;
+//         if(root == nullptr) return ans;
+
+//         queue <Node*> q;
+//         q.push(root);
+//         bool flag = false;
+//         while(!q.empty()){
+//             vector <int> subAns;
+//             int current_size = q.size();
+//             while(current_size--){
+//                 Node *temp = q.front();
+//                 q.pop();
+
+//                 subAns.push_back(temp->data);
+
+//                 if(flag){
+//                     if(temp->left){
+//                         q.push(temp->left);
+//                     }
+//                     if(temp->right){
+//                         q.push(temp->right);
+//                     }
+//                 }else{
+//                     if(temp->right){
+//                         q.push(temp->right);
+//                     }
+//                     if(temp->left){
+//                         q.push(temp->left);
+//                     }
+//                 }
+
+//             }
+//             ans.push_back(subAns);
+//             flag = !flag;
+
+//         }
+//     }
+// };
+// int main(){
+//     Node *root = new Node(15);
+//     root->left = new Node(10);
+//     root->right = new Node(20);
+//     root->right->left = new Node(-30);
+//     root->right->right = new Node(-15);
+
+//     Solution s;
+//     vector <vector <int>> ans = s.zigu(root);
+//     cout<<"[ ";
+//     for(const auto &l : ans){
+//         cout<<"{ ";
+//         for(int val : l){
+//             cout<<val<<" ";
+//         }
+//         cout<<"}";
+//     }
+//     cout<<" ]";
+// }
