@@ -828,14 +828,14 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//Finding whether the tree is balanced or not
+// Finding whether the tree is balanced or not
 
 // #include <bits/stdc++.h>
 // using namespace std;
 // struct TreeNode{
 //     int data;
-//     struct TreeNode *left; 
-//     struct TreeNode *right; 
+//     struct TreeNode *left;
+//     struct TreeNode *right;
 //     TreeNode(int data){
 //         this ->data = data;
 //         left = right = nullptr;
@@ -854,8 +854,7 @@
 
 //         if(abs(lh - rh) > 1) return -1;
 
-
-//         return max(rh, lh) + 1; 
+//         return max(rh, lh) + 1;
 //     }
 
 // };
@@ -902,7 +901,7 @@
 //         if(abs(lh-rh) > 1) return -1;
 
 //         return max(lh, rh) + 1;
-//     } 
+//     }
 
 // };
 // int main(){
@@ -946,7 +945,6 @@
 //         *maxDia = max(*maxDia, lh+rh);
 //         return max(lh, rh) + 1;
 
-
 //     }
 // };
 // int main(){
@@ -965,12 +963,10 @@
 //     return 0;
 // }
 
-
 // //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
-//MAXIMUM PATH SUM
+// MAXIMUM PATH SUM
 
 // #include <bits/stdc++.h>
 // using namespace std;
@@ -1004,7 +1000,7 @@
 
 //     root->left = new Node(2);
 //     root->right = new Node(2);
-    
+
 //     root->left->left = new Node(10);
 //     root->left->right = new Node(120);
 //     int sum = 0;
@@ -1012,7 +1008,7 @@
 //     cout<<sum;
 // }
 
-//Practice MAX PATH SUM
+// Practice MAX PATH SUM
 
 // #include <bits/stdc++.h>
 // using namespace std;
@@ -1056,11 +1052,9 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+//// ZIG - ZAG Traversal
 
-//// ZIG - ZAG Traversal 
-
-
-//Level Order Traversal
+// Level Order Traversal
 
 // #include <bits/stdc++.h>
 // using namespace std;
@@ -1103,7 +1097,6 @@
 
 //         }
 
-
 //         return ans;
 //     }
 
@@ -1128,7 +1121,7 @@
 //     cout<<" ]";
 // }
 
-///MOdifying Level Order Traversal
+/// MOdifying Level Order Traversal
 
 // #include <bits/stdc++.h>
 // using namespace std;
@@ -1159,7 +1152,7 @@
 
 //                 subAns.push_back(temp->data);
 
-//                 if(flag){
+//                 if(flag){                              ///A SMALL MODIFICATION
 //                     if(temp->left){
 //                         q.push(temp->left);
 //                     }
@@ -1201,3 +1194,165 @@
 //     }
 //     cout<<" ]";
 // }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+////                                          // BOUNDARY OF BT
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node
+// {
+//     int data;
+//     Node *left;
+//     Node *right;
+//     Node(int data)
+//     {
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution
+// {
+// public:
+//     void leftBoundary(Node *root, queue<int> &q)
+//     {
+//         Node *temp = root->left;
+
+//         while (true)
+//         {
+//             if (temp->left != nullptr or temp->right != nullptr)
+//             {
+//                 q.push(temp->data);
+//                 if (temp->left)
+//                 {
+//                     temp = temp->left;
+//                 }
+//                 else
+//                 {
+//                     temp = temp->right;
+//                 }
+//             }
+//             else
+//             {
+//                 break;
+//             }
+//         }
+//     }
+//     void postOrder(Node *root, queue<int> &q)
+//     {
+//         if (root == nullptr)
+//             return;
+
+//         postOrder(root->left, q);
+//         postOrder(root->right, q);
+//         if (root->left == nullptr and root->right == nullptr)
+//         {
+//             q.push(root->data);
+//         }
+//     }
+//     void rightBoundary(Node *root, queue <int> &q){
+//         if(root== nullptr) return;
+
+//         Node *tem = root->right;
+//         stack <int> st;
+//         while(true){
+//             if(tem->left != nullptr or tem->right != nullptr){
+//                 st.push(tem->data);
+//                 if(tem->left){
+//                     tem = tem->left;
+//                 }else{
+//                     tem = tem->right;
+//                 }
+//             }else{
+//                 break;
+//             }
+//         }
+//         while(!st.empty()){
+//             q.push(st.top());
+//             st.pop();
+//         }
+//     }
+//     void fun(Node *root)
+//     {
+//         if (root == nullptr)
+//             return;
+
+//         queue<int> q;
+//         // adding root
+//         q.push(root->data);
+
+//         // Adding Left Boundary
+//         leftBoundary(root, q);
+
+
+//         // Adding Leaf NOdes to the Queue
+//         // Using post order traversal
+//         postOrder(root, q);
+
+//         //Adding Right Boundary
+//         rightBoundary(root, q);
+
+//         //Printing the values
+//         while (!q.empty())
+//         {
+//             cout << q.front() << " ";
+//             q.pop();
+//         }
+//     }
+// };
+// int main()
+// {
+
+//     Solution s;
+//     Node *root = new Node(1);
+//     root->left = new Node(2);
+//     root->left->left = new Node(3);
+//     root->left->left->right = new Node(4);
+//     root->left->left->right->left = new Node(5);
+//     root->left->left->right->right = new Node(6);
+//     root->right = new Node(7);
+//     root->right->right = new Node(8);
+//     root->right->right->left = new Node(9);
+//     root->right->right->left->left = new Node(10);
+//     root->right->right->left->right = new Node(11);
+
+//     s.fun(root);
+//     return 0;
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///                                            //TOP VIEW
+#include <bits/stdc++.h>
+using namespace std;
+struct Node{
+    int data;
+    Node *left, *right;
+    Node (int data){
+        this->data = data;
+        left = right = nullptr;
+    }
+};
+class Solution{
+    public:
+    void function(Node *root){
+        
+
+    }
+};
+int main(){
+    Node *root = new Node(1);
+    root->left = new Node(2);
+    root->left->left = new Node(4);
+    root->left->right->right = new Node(5);
+    root->left->right->left = new Node(6);
+
+    root->right = new Node(3);
+    root->right->right = new Node(7);
+    
+    Solution s;
+
+}
