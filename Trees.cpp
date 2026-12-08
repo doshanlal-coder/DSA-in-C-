@@ -1286,7 +1286,6 @@
 //         // Adding Left Boundary
 //         leftBoundary(root, q);
 
-
 //         // Adding Leaf NOdes to the Queue
 //         // Using post order traversal
 //         postOrder(root, q);
@@ -1326,33 +1325,285 @@
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ///                                            //TOP VIEW
-#include <bits/stdc++.h>
-using namespace std;
-struct Node{
-    int data;
-    Node *left, *right;
-    Node (int data){
-        this->data = data;
-        left = right = nullptr;
-    }
-};
-class Solution{
-    public:
-    void function(Node *root){
-        
 
-    }
-};
-int main(){
-    Node *root = new Node(1);
-    root->left = new Node(2);
-    root->left->left = new Node(4);
-    root->left->right->right = new Node(5);
-    root->left->right->left = new Node(6);
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left, *right;
+//     Node (int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     void function(Node *root){
+//         if(root == nullptr) return;
 
-    root->right = new Node(3);
-    root->right->right = new Node(7);
-    
-    Solution s;
+//         queue <pair<Node*,int>> q;
+//         map <int, int> mp;
+//         q.push({root, 0});
+//         while(!q.empty()){
+//             Node *currentNode = q.front().first;
+//             int currentLine = q.front().second;
+//             q.pop();
+//             if(mp.find(currentLine) == mp.end()){
+//                 mp.insert({currentLine, currentNode->data});
+//             }
 
-}
+//             if(currentNode->left){
+//                 q.push({currentNode->left, currentLine-1});
+//             }
+//             if(currentNode->right){
+//                 q.push({currentNode->right, currentLine+1});
+//             }
+//         }
+//         map <int, int> :: iterator itr;
+//         for(itr = mp.begin() ; itr != mp.end() ; itr++){
+//             cout<<(*itr).second<<" ";
+//         }
+//     }
+// };
+// int main(){
+// Node *root = new Node(1);
+//     root->left = new Node(2);
+//     root->left->left = new Node(4);
+//     root->left->right = new Node(5);
+//     root->left->right->left = new Node(6);
+
+//     root->right = new Node(3);
+//     root->right->right = new Node(7);
+//     Solution s;
+//     s.function(root);
+
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//                                                         LEFTT SIDE VIEW
+//
+//           -->        0
+//           -->      /   \
+//                   1     3
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node
+// {
+//     int data;
+//     Node *left, *right;
+//     Node(int data)
+//     {
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     void function(Node *root){
+//         if(root == nullptr) return;
+
+//         queue <pair<Node*, int>> q;
+//         map <int, int> mp;
+
+//         q.push({root, 1});
+
+//         while(!q.empty()){
+//             Node *currentNode = q.front().first;
+//             int currentDepth = q.front().second;
+//             q.pop();
+
+//             if(mp.find(currentDepth) == mp.end()){
+//                 mp.insert({currentDepth, currentNode->data});
+//             }
+//             if(currentNode->left){
+//                 q.push({currentNode->left, currentDepth+1});
+//             }
+//             if(currentNode->right){
+//                 q.push({currentNode->right, currentDepth+1});
+//             }
+//         }
+//         map <int, int> :: iterator itr;
+//         for(itr = mp.begin() ; itr != mp.end() ; itr++){
+//             cout<<(*itr).second<<" ";
+//         }
+//     }
+// };
+// int main()
+// {
+//     Node *root = new Node(1);
+//     root->left = new Node(2);
+//     root->left->left = new Node(4);
+//     root->left->right = new Node(5);
+//     root->left->right->left = new Node(6);
+
+//     root->right = new Node(3);
+//     root->right->right = new Node(7);
+//     Solution s;
+//     s.function(root);
+// }
+
+// Similar approach can be used for right view
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//                                                       SYMMETRIC BINARY TREE
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left, *right;
+//     Node(int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution {
+//     public:
+//     void fun(Node *root){
+//         if(root == nullptr){
+//             cout<<"Sym\n";
+//             return;
+//         }
+
+//     }
+// };
+// int main(){
+//     Node *root = new Node(1);
+
+//     root->left =new Node(2);
+//     root->left->left =new Node(3);
+//     root->left->right =new Node(4);
+
+//     root->right =new Node(2);
+//     root->right->left =new Node(4);
+//     root->right->right =new Node(3);
+
+//     return 0;
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+////                             PRINT NODE TO ROOT PATH
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node
+// {
+//     int data;
+//     Node *left, *right;
+//     Node(int data)
+//     {
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution
+// {
+// public:
+//     void fun(Node *root, vector<int> &vec, int &node, bool &found)
+//     {
+//         if (root == nullptr)
+//             return;
+
+//         if (!found)
+//         {
+//             vec.push_back(root->data);
+//             if (root->left == nullptr and root->right == nullptr)
+//             {
+//                 if (root->data != node)
+//                 {
+//                     vec.pop_back();
+//                 }else found = true;
+//             }
+//             if (root->data != node)
+//             {
+//                 fun(root->left, vec, node, found);
+//                 fun(root->right, vec, node, found);
+//             }
+//             else
+//                 return;
+//         }
+//     }
+// };
+// int main()
+// {
+//     Node *root = new Node(1);
+
+//     root->left = new Node(2);
+//     root->left->left = new Node(3);
+//     root->left->right = new Node(4);
+
+//     root->right = new Node(2);
+//     root->right->left = new Node(4);
+//     root->right->right = new Node(3);
+//     Solution s;
+//     vector<int> vec;
+//     int n = 4;
+//     bool found = false;
+//     s.fun(root, vec, n, found);
+
+//     for (int result : vec)
+//     {
+//         cout << result << " ";
+//     }
+//     return 0;
+// }
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///                                                  LOWEST COMMON ANCESTOR
+// Given that the nodes p ans q, we need to find the LCA of these two given nodes given that the nodes themselves could be their LCA
+
+// #include <bits/stdc++.h>
+// using namespace std;
+// struct Node{
+//     int data;
+//     Node *left, *right;
+//     Node(int data){
+//         this->data = data;
+//         left = right = nullptr;
+//     }
+// };
+// class Solution{
+//     public:
+//     Node *lca(Node *root, int &p, int &q){
+
+//         if(root == nullptr or root->data == p or root->data == q) return root;
+
+//         Node *leftLCA = lca(root->left, p, q);
+//         Node *rightLCA = lca(root->right, p, q);
+
+//         if(leftLCA == nullptr) return rightLCA;
+//         else if(rightLCA == nullptr) return leftLCA;
+//         else return root;
+//     }
+
+// };
+// int main(){
+//     Node *root = new Node(1);
+//     root->left = new Node(2);
+//     root->right = new Node(3);
+//     root->right->left = new Node(9);
+//     root->right->right = new Node(6);
+//     root->right->right->left = new Node(7);
+
+//     root->left->left = new Node(4);
+//     root->left->right = new Node(5);
+//     root->left->right->left = new Node(8);
+//     Solution s;
+//     int p = 9, q = 7;
+//     Node *LCA = s.lca(root, p, q); 
+//     cout<<LCA->data;
+// }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+///                                                         

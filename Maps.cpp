@@ -23,3 +23,32 @@
 //         cout<<(*itr).first<<" "<<(*itr).second<<endl;
 //     }
 // }
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//<key, value> map is sorted on the basis of key
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// int main(){
+//     map <int, int> mp;
+//     mp.insert({{1,2},{2,4}, {0,3}, {-1,3}});
+
+//     map <int, int> ::iterator itr;
+
+//     for(itr = mp.begin() ; itr != mp.end() ; itr++){
+//         cout<<(*itr).first<<" "<<(*itr).second<<endl;
+//     }
+// }
+
+//////////////////////////////////////////////
+/////////////////////////////////////////////
+///                      MAP OF MAP
+
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+    map <int, map<int, int>> mp;
+}
